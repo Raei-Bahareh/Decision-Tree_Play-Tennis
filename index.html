@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Decision Tree Classification</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌳 Decision Tree Classification</h1>
+            <p class="subtitle">Interactive Step-by-Step Learning Tool</p>
+        </header>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="step-info">
+                <span class="step-number">Step <span id="currentStep">1</span> of <span id="totalSteps">10</span></span>
+                <span class="step-title" id="stepTitle">Introduction to the Dataset</span>
+            </div>
+        </div>
+
+        <!-- Navigation Controls (moved to top) -->
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" disabled>
+                <span class="btn-icon">←</span> Previous Step
+            </button>
+            <button class="btn btn-reset" id="resetBtn">
+                <span class="btn-icon">↺</span> Reset
+            </button>
+            <button class="btn btn-primary" id="nextBtn">
+                Next Step <span class="btn-icon">→</span>
+            </button>
+        </div>
+
+        <!-- Top Row: Dataset & Calculations Side by Side -->
+        <div class="top-row">
+            <!-- Dataset Panel -->
+            <div class="panel dataset-panel">
+                <h2>📊 Dataset: Play Tennis</h2>
+                <div class="table-wrapper" id="datasetContainer">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Outlook</th>
+                                <th>Temp</th>
+                                <th>Humidity</th>
+                                <th>Wind</th>
+                                <th class="target">Play?</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Calculations Panel -->
+            <div class="panel calculation-panel">
+                <h2>🧮 Calculations</h2>
+                <div class="calculation-content" id="calculationContent">
+                    <p class="placeholder">Click "Next Step" to begin the algorithm...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Decision Tree Panel (Full Width Below) -->
+        <div class="panel tree-panel">
+            <h2>🌲 Decision Tree</h2>
+            <div class="tree-container" id="treeContainer">
+                <div class="tree-placeholder" id="treePlaceholder">
+                    <div class="tree-icon">🌱</div>
+                    <p>The decision tree will grow here as we progress through the algorithm!</p>
+                </div>
+                <svg id="treeSvg" class="tree-svg"></svg>
+                <div id="treeNodes" class="tree-nodes"></div>
+            </div>
+        </div>
+
+        <!-- Explanation Panel -->
+        <div class="panel explanation-panel">
+            <h2>📝 Explanation</h2>
+            <div class="explanation-content" id="explanationContent">
+                <p>Welcome! This interactive tool will teach you how the <strong>ID3 Decision Tree algorithm</strong>
+                    works.</p>
+                <p>The goal is to predict whether to <strong>Play Tennis</strong> based on weather conditions.</p>
+                <p>Click <strong>"Next Step"</strong> to begin!</p>
+            </div>
+        </div>
+
+        <!-- Algorithm Toggle -->
+        <div class="algorithm-toggle">
+            <span>Show calculations using:</span>
+            <div class="toggle-buttons">
+                <button class="toggle-btn active" data-method="entropy" id="entropyToggle">
+                    Entropy & Information Gain
+                </button>
+                <button class="toggle-btn" data-method="gini" id="giniToggle">
+                    Gini Impurity
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
